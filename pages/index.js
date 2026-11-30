@@ -8,12 +8,23 @@ import TodoCounter from "../components/TodoCounter.js";
 
 const addTodoButton = document.querySelector(".button_action_add");
 const addTodoForm = document.querySelector("#add-todo-form");
-const todosList = document.querySelector(".todos__list");
 
 const todoCounter = new TodoCounter(initialTodos, ".counter__text");
 
 function renderTodo(item) {
-  const todo = new Todo(item, "#todo-template");
+  const todo = new Todo(item, "#todo-template", {
+    onToggle: (isCompleted) => {
+      todoCounter.updateCompleted(isCompleted);
+    },
+    onDelete: (wasCompleted) => {
+      if (wasCompleted) {
+        todoCounter.updateCompleted(false);
+      }
+
+      todoCounter.updateTotal(false);
+    },
+  });
+
   return todo.getView();
 }
 
@@ -35,8 +46,9 @@ const addTodoPopup = new PopupWithForm({
       completed: false,
     };
 
-    todosList.prepend(renderTodo(newTodo));
+    section.addItem(renderTodo(newTodo));
     todoCounter.updateTotal(true);
+    addTodoPopup.close();
   },
 });
 
@@ -44,27 +56,6 @@ addTodoPopup.setEventListeners();
 
 addTodoButton.addEventListener("click", () => {
   addTodoPopup.open();
-});
-
-todosList.addEventListener("change", (evt) => {
-  if (evt.target.matches(".todo__completed")) {
-    todoCounter.updateCompleted(evt.target.checked);
-  }
-});
-
-todosList.addEventListener("click", (evt) => {
-  if (!evt.target.matches(".todo__delete-btn")) {
-    return;
-  }
-
-  const todoElement = evt.target.closest(".todo");
-  const checkbox = todoElement.querySelector(".todo__completed");
-
-  if (checkbox.checked) {
-    todoCounter.updateCompleted(false);
-  }
-
-  todoCounter.updateTotal(false);
 });
 
 const newTodoValidator = new FormValidator(validationConfig, addTodoForm);

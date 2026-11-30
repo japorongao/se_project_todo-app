@@ -1,16 +1,20 @@
 class Todo {
-  constructor(data, selector) {
+  constructor(data, selector, { onToggle, onDelete } = {}) {
     this._data = data;
     this._templateElement = document.querySelector(selector);
+    this._onToggle = onToggle;
+    this._onDelete = onDelete;
   }
 
   _setEventListeners() {
     this._todoDeleteBtn.addEventListener("click", () => {
       this._todoElement.remove();
+      this._onDelete?.(this._data.completed);
     });
 
     this._todoCheckboxEl.addEventListener("change", () => {
       this._data.completed = this._todoCheckboxEl.checked;
+      this._onToggle?.(this._todoCheckboxEl.checked);
     });
   }
 

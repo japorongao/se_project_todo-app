@@ -24,8 +24,8 @@ class PopupWithForm extends Popup {
 
     this._form.addEventListener("submit", (evt) => {
       evt.preventDefault();
-      const formData = Object.fromEntries(new FormData(this._form).entries());
-      this._handleFormSubmit(formData);
+      const values = this._getInputValues();
+      this._handleFormSubmit(values);
     });
   }
 }

@@ -11,6 +11,10 @@ class Section {
       this._container.appendChild(element);
     });
   }
+
+  addItem(element) {
+    this._container.prepend(element);
+  }
 }
 
 export default Section;
