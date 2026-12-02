@@ -7,8 +7,6 @@ import PopupWithForm from "../components/PopupWithForm.js";
 import TodoCounter from "../components/TodoCounter.js";
 
 const addTodoButton = document.querySelector(".button_action_add");
-const addTodoForm = document.querySelector("#add-todo-form");
-
 const todoCounter = new TodoCounter(initialTodos, ".counter__text");
 
 function renderTodo(item) {
@@ -46,17 +44,21 @@ const addTodoPopup = new PopupWithForm({
       completed: false,
     };
 
+    newTodoValidator.resetValidation();
     section.addItem(renderTodo(newTodo));
     todoCounter.updateTotal(true);
     addTodoPopup.close();
   },
 });
 
+const newTodoValidator = new FormValidator(
+  validationConfig,
+  addTodoPopup.getForm(),
+);
+
+newTodoValidator.enableValidation();
 addTodoPopup.setEventListeners();
 
 addTodoButton.addEventListener("click", () => {
   addTodoPopup.open();
 });
-
-const newTodoValidator = new FormValidator(validationConfig, addTodoForm);
-newTodoValidator.enableValidation();

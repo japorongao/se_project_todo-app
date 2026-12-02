@@ -5,18 +5,22 @@ class PopupWithForm extends Popup {
     super(popupSelector);
 
     this._form = this._popupElement.querySelector(".popup__form");
+    this._inputList = this._form.querySelectorAll(".popup__input");
     this._handleFormSubmit = handleFormSubmit;
   }
 
   _getInputValues() {
     const formData = {};
-    const inputs = this._form.querySelectorAll(".popup__input");
 
-    inputs.forEach((input) => {
+    this._inputList.forEach((input) => {
       formData[input.name] = input.value;
     });
 
     return formData;
+  }
+
+  getForm() {
+    return this._form;
   }
 
   setEventListeners() {
@@ -24,6 +28,7 @@ class PopupWithForm extends Popup {
 
     this._form.addEventListener("submit", (evt) => {
       evt.preventDefault();
+
       const values = this._getInputValues();
       this._handleFormSubmit(values);
     });
